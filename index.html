@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>方框之家</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="viewport" aria-label="方框之家游戏">
+      <div class="game-frame">
+        <section class="screen screen--entry" id="entry-screen" aria-labelledby="game-title">
+          <h1 id="game-title">方框之家</h1>
+
+          <button class="start-button" id="start-button" type="button">
+            开始游戏
+          </button>
+        </section>
+
+        <section
+          class="screen screen--main"
+          id="main-screen"
+          aria-label="游戏主界面"
+          hidden
+        >
+          <div class="world" id="world">
+            <div class="corridor" id="workroom-corridor" hidden></div>
+            <div
+              class="corridor corridor--horizontal"
+              id="testroom-corridor"
+              hidden
+            ></div>
+            <div class="room room--main" id="main-room" aria-label="主房间"></div>
+            <div
+              class="room room--testroom"
+              id="testroom"
+              aria-label="测试房间"
+              hidden
+            >
+              <canvas
+                class="testroom-grid"
+                id="testroom-grid"
+                aria-hidden="true"
+              ></canvas>
+            </div>
+            <div
+              class="room room--workroom"
+              id="workroom"
+              aria-label="工作间"
+              hidden
+            ></div>
+            <div
+              class="workroom-passage"
+              id="workroom-passage"
+              aria-label="工作间通道"
+              hidden
+            >
+              工作间
+            </div>
+            <div
+              class="testroom-passage"
+              id="testroom-passage"
+              aria-label="测试房间通道"
+              hidden
+            >
+              测试房间
+            </div>
+            <button
+              class="map-settings"
+              id="settings-button"
+              type="button"
+              hidden
+            >
+              设置
+            </button>
+            <div
+              class="workroom-crate"
+              id="workroom-crate"
+              aria-hidden="true"
+              hidden
+            ></div>
+            <div
+              class="target-highlight"
+              id="target-highlight"
+              aria-hidden="true"
+              hidden
+            ></div>
+
+            <div class="player" id="player" aria-label="主角，灰色回字形方框">
+              <span class="player__outer-edge"></span>
+              <span class="player__middle"></span>
+              <span class="player__inner-edge"></span>
+            </div>
+            <div
+              class="npc npc--first"
+              id="first-npc"
+              aria-label="第一个NPC，青色与浅紫色回字形方框"
+              hidden
+            >
+              <span class="npc__outer-edge"></span>
+              <span class="npc__middle"></span>
+              <span class="npc__inner-edge"></span>
+            </div>
+            <div class="hammer" id="hammer" aria-hidden="true" hidden>
+              <span class="hammer__head"></span>
+              <span class="hammer__handle"></span>
+            </div>
+            <div
+              class="dialogue-bubble"
+              id="npc-dialogue"
+              role="status"
+              aria-live="polite"
+              hidden
+            >
+              <p class="dialogue-bubble__message" id="npc-dialogue-message">
+                你好，新来的！
+              </p>
+              <p class="dialogue-bubble__hint">按F键继续</p>
+            </div>
+            <div
+              class="move-target"
+              id="move-target"
+              aria-hidden="true"
+              hidden
+            ></div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>
